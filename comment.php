@@ -1,0 +1,1 @@
+<?php require_once 'functions.php';require_login();check_csrf();$s=$pdo->prepare('INSERT INTO comments(user_id,post_id,comment_text) VALUES(?,?,?)');$s->execute([$_SESSION['user']['id'],(int)($_POST['post_id']??0),trim($_POST['comment']??'')]);header('Location:post.php?id='.(int)$_POST['post_id'].'#comments');exit;?>
